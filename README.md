@@ -1,3 +1,26 @@
+<!-- cover-section:start -->
+<p align="center"><img src="docs/cover.png" alt="حجز المواعيد العربي — Arabic Appointment Booking" width="100%"></p>
+
+## حجز المواعيد العربي — Arabic Appointment Booking
+
+نظام حجز مواعيد خفيف للعيادات والصالونات والمكاتب.
+
+### المشكلة
+تعارض حجوزات وحجز هاتفي مرهق يضيّع وقت الموظف والعميل.
+
+### الحل
+مقدمو خدمة وخدمات بمدد وأسعار وساعات عمل وإجازات، مواعيد متاحة تُحسب تلقائياً، ومنع تعارض داخل معاملة واحدة.
+
+### أمثلة ومميزات
+- شبكة أوقات متاح/محجوز، تأكيد فوري، يعمل دون إنترنت.
+
+**التقنيات:** Python قياسي فقط، SQLite، واجهة عربية.
+
+> Lightweight appointment booking for clinics, salons and offices: providers, services, working hours, auto-computed availability, conflict-proof booking in one transaction. Offline, pure Python + SQLite.
+
+---
+<!-- cover-section:end -->
+
 # نظام حجز مواعيد عربي — Arabic Appointment Booking
 
 نظام حجز مواعيد خفيف للعيادات والصالونات والمكاتب: مقدمو خدمة، خدمات بمدد وأسعار،
