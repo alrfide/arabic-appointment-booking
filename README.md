@@ -54,3 +54,12 @@ auto-computed free slots, and conflict-safe atomic bookings. Stdlib-only
 Python + SQLite, works offline, ships a ready RTL booking page and JSON API.
 
 MIT © Abdulaleem Al-Rofaid
+
+---
+
+## اطلب نظاماً مشابهاً لنشاطك
+
+أبني مواقع وأنظمة عربية RTL للمطاعم والمتاجر والعيادات والمعاهد: صفحة طلب واتساب، منيو QR، حجز مواعيد، لوحة تحكم، أو شات بوت دعم — بتصميم بهوية نشاطك وتسليم سريع.
+
+- واتساب: https://wa.me/967771796368
+- ملفي وخدماتي على Contra: https://contra.com/abdulaleem_alrfide_gvhbctkn
