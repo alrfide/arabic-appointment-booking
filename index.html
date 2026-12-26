@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجز المواعيد العربي — نموذج حي يعمل</title>
+<meta name="description" content="نموذج حي لنظام حجز مواعيد عربي للعيادات والصالونات: خدمات بمدد وأسعار، مواعيد متاحة تُحسب تلقائياً، منع تعارض، تأكيد فوري وإلغاء يحرر الموعد.">
+<meta property="og:title" content="حجز المواعيد العربي — نموذج حي">
+<meta property="og:description" content="احجز موعداً فعلياً في النموذج: اختر الخدمة واليوم والوقت، واحصل على تأكيد فوري.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alrfide.github.io/arabic-appointment-booking/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e6e5c'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#17302b;--muted:#5a726c;--teal:#0e6e5c;--teal-d:#0a5446;--sand:#f6f1e7;--card:#fff;--line:#e3ddd0;--amber:#b97a1e;--red:#b3402e}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:2.2rem 1rem 1.6rem;text-align:center}
+header h1{margin:.2rem 0;font-size:1.9rem}header p{margin:.3rem auto;max-width:640px;opacity:.92}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.1rem .9rem;font-size:.85rem}
+main{max-width:920px;margin:0 auto;padding:1.2rem 1rem 3rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1.1rem;box-shadow:0 2px 10px rgba(23,48,43,.05)}
+h2{margin:.1rem 0 .8rem;font-size:1.2rem;color:var(--teal-d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem}
+button{font:inherit;cursor:pointer}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.8rem;text-align:right;min-height:44px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--teal);background:#e9f4f0}
+.opt b{display:block}.opt span{color:var(--muted);font-size:.9rem}
+.days{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.3rem}
+.day{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:12px;padding:.5rem .9rem;text-align:center;min-height:44px}
+.day.sel{border-color:var(--teal);background:#e9f4f0}.day small{display:block;color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.5rem}
+.slot{border:2px solid var(--line);background:#fff;border-radius:10px;padding:.55rem .3rem;min-height:44px}
+.slot.sel{border-color:var(--teal);background:var(--teal);color:#fff}
+.slot.booked{background:#f3ece0;color:#a08c6d;text-decoration:line-through;cursor:not-allowed}
+label{display:block;margin:.6rem 0 .2rem;font-weight:600}
+input{width:100%;padding:.7rem;border:2px solid var(--line);border-radius:10px;font:inherit;min-height:44px}
+.cta{width:100%;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:.9rem;font-size:1.05rem;font-weight:700;margin-top:1rem;min-height:52px}
+.cta:disabled{background:#b9c9c4;cursor:not-allowed}
+.msg{border-radius:12px;padding:.9rem 1rem;margin-top:1rem;display:none}
+.msg.ok{display:block;background:#e9f4f0;border:1px solid var(--teal)}
+.msg.err{display:block;background:#fbeae6;border:1px solid var(--red);color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:.5rem;border-bottom:1px solid var(--line);text-align:right}
+.cancel{background:#fff;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:.25rem .8rem;min-height:36px}
+.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:1rem}
+footer a{color:var(--teal-d);font-weight:700}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">نموذج حي يعمل — جرّب الحجز بنفسك</span>
+<h1>حجز المواعيد العربي</h1>
+<p>نظام حجز خفيف للعيادات والصالونات والمكاتب: خدمات بمدد وأسعار، مواعيد متاحة تُحسب تلقائياً من ساعات العمل، ومنع تعارض فلا يُحجز الموعد مرتين.</p>
+</header>
+<main>
+<section aria-labelledby="s1"><h2 id="s1">١) اختر الخدمة</h2><div class="grid" id="services"></div></section>
+<section aria-labelledby="s2"><h2 id="s2">٢) اختر اليوم</h2><div class="days" id="days"></div><p class="muted">ساعات العمل: ٩ صباحاً – ١ ظهراً، و٤ – ٩ مساءً. الجمعة إجازة.</p></section>
+<section aria-labelledby="s3"><h2 id="s3">٣) اختر الوقت المتاح</h2><div class="slots" id="slots"></div></section>
+<section aria-labelledby="s4"><h2 id="s4">٤) بياناتك وتأكيد الحجز</h2>
+<label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="مثال: أحمد محمد">
+<label for="phone">رقم الجوال</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="مثال: 05xxxxxxxx">
+<button class="cta" id="book" disabled>اختر خدمة ويوماً ووقتاً أولاً</button>
+<div class="msg" id="msg" role="status"></div>
+</section>
+<section aria-labelledby="s5"><h2 id="s5">جدول اليوم وملخص الإيراد</h2>
+<div id="schedule"><p class="muted">لا حجوزات بعد في هذا النموذج — احجز موعداً وسيظهر هنا فوراً. الإلغاء يحرر الموعد مباشرة.</p></div>
+</section>
+</main>
+<footer>
+<p>هذا نموذج تجريبي ببيانات محلية في متصفحك؛ النظام الكامل يعمل دون إنترنت (Python + SQLite) مع واجهة عربية وJSON API.<br>
+أريد نظام حجز بهوية نشاطي: <a href="https://wa.me/967771796368?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A" rel="noopener">واتساب</a> ·
+<a href="https://contra.com/abdulaleem_alrfide_gvhbctkn" rel="noopener">ملفي وخدماتي على Contra</a> ·
+<a href="https://github.com/alrfide/arabic-appointment-booking" rel="noopener">الكود على GitHub</a></p>
+</footer>
+<script>
+const SERVICES=[
+ {id:"check",name:"كشف عام",mins:30,price:100},
+ {id:"follow",name:"مراجعة / متابعة",mins:15,price:50},
+ {id:"consult",name:"استشارة مطوّلة",mins:60,price:200},
+ {id:"clean",name:"تنظيف وتلميع",mins:45,price:150}];
+const SHIFTS=[[9*60,13*60],[16*60,21*60]];
+let sel={service:null,day:null,slot:null};
+let bookings=JSON.parse(localStorage.getItem("appt-demo")||"[]");
+const $=id=>document.getElementById(id);
+const fmt=m=>{let h=Math.floor(m/60),mm=m%60,ap=h<12?"صباحاً":"مساءً";let h12=h%12||12;return h12+":"+(mm?String(mm).padStart(2,"0"):"00")+" "+ap};
+const dayKey=d=>d.toISOString().slice(0,10);
+// حجوزات مسبقة ثابتة لعرض منع التعارض (تتكرر كل يوم بنفس الأوقات)
+const PRE=[9*60,10*60+30,17*60];
+function taken(day){return new Set([...PRE,...bookings.filter(b=>b.day===day).map(b=>b.start)])}
+function overlaps(day,start,mins){
+  for(const b of bookings.filter(x=>x.day===day)) if(start<b.start+b.mins&&b.start<start+mins) return true;
+  for(const p of PRE) if(start<p+30&&p<start+mins) return true;
+  return false}
+function renderServices(){
+  $("services").innerHTML=SERVICES.map(s=>
+   `<button class="opt ${sel.service===s.id?"sel":""}" data-s="${s.id}"><b>${s.name}</b><span>${s.mins} دقيقة · ${s.price} ر.س</span></button>`).join("");
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sel.service=b.dataset.s;sel.slot=null;renderAll()});
+}
+function nextDays(){const out=[];const d=new Date();while(out.length<7){if(d.getDay()!==5)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+function renderDays(){
+  const names=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+  $("days").innerHTML=nextDays().map(d=>{const k=dayKey(d);
+   return `<button class="day ${sel.day===k?"sel":""}" data-d="${k}">${names[d.getDay()]}<small>${d.getDate()}/${d.getMonth()+1}</small></button>`}).join("");
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{sel.day=b.dataset.d;sel.slot=null;renderAll()});
+}
+function renderSlots(){
+  const box=$("slots");
+  if(!sel.service||!sel.day){box.innerHTML='<p class="muted">اختر الخدمة واليوم أولاً لتظهر الأوقات المتاحة.</p>';return}
+  const svc=SERVICES.find(s=>s.id===sel.service);let html="";
+  for(const[a,b]of SHIFTS)for(let t=a;t+svc.mins<=b;t+=15){
+    const busy=overlaps(sel.day,t,svc.mins);
+    html+=`<button class="slot ${busy?"booked":sel.slot===t?"sel":""}" data-t="${t}" ${busy?"disabled":""}>${fmt(t)}${busy?" · محجوز":""}</button>`;
+  }
+  box.innerHTML=html;
+  box.querySelectorAll("[data-t]:not(:disabled)").forEach(b=>b.onclick=()=>{sel.slot=+b.dataset.t;renderAll()});
+}
+function renderSchedule(){
+  const day=sel.day||dayKey(nextDays()[0]);
+  const rows=bookings.filter(b=>b.day===day).sort((x,y)=>x.start-y.start);
+  if(!rows.length){$("schedule").innerHTML='<p class="muted">لا حجوزات في اليوم المحدد بعد — احجز موعداً وسيظهر هنا فوراً. الإلغاء يحرر الموعد مباشرة.</p>';return}
+  const total=rows.reduce((s,b)=>s+b.price,0);
+  $("schedule").innerHTML=`<table><thead><tr><th>الوقت</th><th>الخدمة</th><th>العميل</th><th>السعر</th><th></th></tr></thead><tbody>${
+    rows.map(b=>`<tr><td>${fmt(b.start)}</td><td>${b.serviceName}</td><td>${b.name}</td><td>${b.price} ر.س</td><td><button class="cancel" data-c="${b.code}">إلغاء</button></td></tr>`).join("")
+  }</tbody></table><p><b>إيراد اليوم: ${total} ر.س</b> من ${rows.length} حجزاً.</p>`;
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
+    bookings=bookings.filter(x=>x.code!==b.dataset.c);
+    localStorage.setItem("appt-demo",JSON.stringify(bookings));renderAll();
+    show("ok","أُلغي الحجز وتحرر الموعد فوراً — صار متاحاً للحجز من جديد.")});
+}
+function renderCta(){
+  const btn=$("book"),ready=sel.service&&sel.day&&sel.slot!==null;
+  btn.disabled=!ready;
+  btn.textContent=ready?"تأكيد الحجز":"اختر خدمة ويوماً ووقتاً أولاً";
+}
+function show(kind,text){const m=$("msg");m.className="msg "+kind;m.textContent=text}
+function renderAll(){renderServices();renderDays();renderSlots();renderSchedule();renderCta()}
+$("book").onclick=()=>{
+  const name=$("name").value.trim(),phone=$("phone").value.trim();
+  if(name.length<2)return show("err","اكتب الاسم أولاً.");
+  if(phone.replace(/\D/g,"").length<7)return show("err","اكتب رقم جوال صحيحاً.");
+  const svc=SERVICES.find(s=>s.id===sel.service);
+  if(overlaps(sel.day,sel.slot,svc.mins))return show("err","هذا الموعد حُجز للتو — اختر وقتاً آخر.");
+  const code="APT-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  bookings.push({code,day:sel.day,start:sel.slot,mins:svc.mins,serviceName:svc.name,price:svc.price,name,phone});
+  localStorage.setItem("appt-demo",JSON.stringify(bookings));
+  const when=fmt(sel.slot);sel.slot=null;renderAll();
+  show("ok",`تم الحجز يا ${name} ✓ ${svc.name} الساعة ${when} — رقم التأكيد ${code}. الموعد صار محجوزاً ولا يمكن حجزه مرة ثانية.`);
+};
+renderAll();
+</script>
+</body>
+</html>
